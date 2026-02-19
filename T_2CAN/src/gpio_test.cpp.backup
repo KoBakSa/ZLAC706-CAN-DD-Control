@@ -1,0 +1,33 @@
+/**
+ * GPIO 6, 7 핀 테스트 코드
+ * 로직 분석기로 신호 확인용
+ */
+
+#include <Arduino.h>
+
+#define TEST_PIN_6 6
+#define TEST_PIN_7 7
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("=== GPIO 6, 7 핀 테스트 ===");
+
+  pinMode(TEST_PIN_6, OUTPUT);
+  pinMode(TEST_PIN_7, OUTPUT);
+
+  Serial.println("GPIO 6, 7을 1초마다 토글합니다.");
+  Serial.println("로직 분석기로 확인하세요!");
+}
+
+void loop() {
+  digitalWrite(TEST_PIN_6, HIGH);
+  digitalWrite(TEST_PIN_7, HIGH);
+  Serial.println("GPIO 6=HIGH, GPIO 7=HIGH");
+  delay(500);
+
+  digitalWrite(TEST_PIN_6, LOW);
+  digitalWrite(TEST_PIN_7, LOW);
+  Serial.println("GPIO 6=LOW, GPIO 7=LOW");
+  delay(500);
+}
